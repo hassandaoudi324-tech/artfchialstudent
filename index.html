@@ -1,0 +1,583 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>🌌 بوابة الذكاء الاصطناعي الخارقة</title>
+
+<style>
+:root{
+  --bg1:#020617;
+  --bg2:#020617;
+  --neon:#38bdf8;
+  --purple:#a855f7;
+  --pink:#ec4899;
+  --card:#020617;
+  --glass:rgba(255,255,255,.05);
+  --border:rgba(255,255,255,.12);
+  --text:#e5e7eb;
+  --muted:#94a3b8;
+  --radius:22px;
+}
+
+*{box-sizing:border-box;font-family:'Segoe UI',Tahoma,Arial}
+
+body{
+  margin:0;
+  background:
+    radial-gradient(circle at 20% 20%, #1e293b 0%, transparent 40%),
+    radial-gradient(circle at 80% 10%, #020617 0%, transparent 40%),
+    radial-gradient(circle at 50% 90%, #020617 0%, transparent 40%),
+    linear-gradient(135deg,#020617,#020617);
+  color:var(--text);
+  min-height:100vh;
+  overflow-x:hidden;
+}
+
+/* ===== HERO ===== */
+.hero{
+  position:relative;
+  padding:70px 20px 60px;
+  text-align:center;
+  overflow:hidden;
+  border-bottom:1px solid #020617;
+}
+
+.hero::before{
+  content:"";
+  position:absolute;
+  inset:-50%;
+  background:
+    conic-gradient(from 0deg,#38bdf8,#a855f7,#ec4899,#38bdf8);
+  filter:blur(120px);
+  opacity:.25;
+  animation:spin 30s linear infinite;
+}
+
+@keyframes spin{to{transform:rotate(360deg)}}
+
+.hero-content{
+  position:relative;
+  max-width:1000px;
+  margin:auto;
+  z-index:1;
+}
+
+.hero h1{
+  font-size:2.8rem;
+  margin:0;
+  background:linear-gradient(90deg,#38bdf8,#a855f7,#ec4899,#38bdf8);
+  -webkit-background-clip:text;
+  background-clip:text;
+  color:transparent;
+  text-shadow:0 0 30px rgba(56,189,248,.3);
+}
+
+.hero p{
+  margin:12px auto 0;
+  max-width:700px;
+  color:var(--muted);
+  font-size:1.05rem;
+}
+
+/* ===== LANGUAGE FLOAT ===== */
+.lang-float{
+  position:fixed;
+  top:50%;
+  transform:translateY(-50%);
+  right:12px;
+  z-index:999;
+  display:flex;
+  flex-direction:column;
+  gap:10px;
+}
+
+html[dir="ltr"] .lang-float{right:auto;left:12px;}
+
+.lang-btn{
+  width:48px;
+  height:48px;
+  border-radius:14px;
+  border:1px solid var(--border);
+  background:var(--glass);
+  backdrop-filter:blur(12px);
+  color:white;
+  font-weight:700;
+  cursor:pointer;
+  transition:.3s ease;
+  box-shadow:0 0 20px rgba(56,189,248,.15);
+}
+
+.lang-btn:hover{
+  transform:scale(1.08);
+  box-shadow:0 0 30px rgba(56,189,248,.4);
+}
+
+.lang-btn.active{
+  background:linear-gradient(135deg,#38bdf8,#a855f7);
+  color:#020617;
+}
+
+/* ===== MAIN ===== */
+main{
+  max-width:1400px;
+  margin:auto;
+  padding:40px 22px 60px;
+}
+
+.section{
+  margin-bottom:60px;
+}
+
+.section-title{
+  font-size:1.6rem;
+  margin-bottom:18px;
+  padding-right:14px;
+  border-right:6px solid var(--neon);
+  background:linear-gradient(90deg,rgba(56,189,248,.15),transparent);
+  border-radius:12px;
+  color:white;
+  box-shadow:0 0 30px rgba(56,189,248,.15);
+}
+
+/* ===== GRID ===== */
+.grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fill,minmax(180px,1fr));
+  gap:22px;
+}
+
+/* ===== CARD ===== */
+.card{
+  background:linear-gradient(135deg,rgba(255,255,255,.06),rgba(255,255,255,.02));
+  backdrop-filter:blur(16px);
+  border:1px solid var(--border);
+  border-radius:var(--radius);
+  padding:18px 14px 20px;
+  text-align:center;
+  cursor:pointer;
+  position:relative;
+  overflow:hidden;
+  transition:.35s cubic-bezier(.4,.2,.2,1);
+  box-shadow:
+    0 10px 35px rgba(0,0,0,.45),
+    inset 0 0 0 1px rgba(255,255,255,.04);
+}
+
+.card::before{
+  content:"";
+  position:absolute;
+  inset:-100%;
+  background:radial-gradient(circle at center,rgba(56,189,248,.35),transparent 60%);
+  opacity:0;
+  transition:.4s;
+}
+
+.card:hover::before{opacity:1;}
+
+.card:hover{
+  transform:translateY(-10px) scale(1.03);
+  box-shadow:
+    0 20px 60px rgba(56,189,248,.35),
+    0 0 40px rgba(168,85,247,.25);
+  border-color:var(--neon);
+}
+
+/* ===== THUMB ===== */
+.thumb-wrap{
+  width:78px;
+  height:78px;
+  border-radius:22px;
+  margin:0 auto 12px;
+  display:grid;
+  place-items:center;
+  background:linear-gradient(135deg,#020617,#020617);
+  box-shadow:
+    0 0 0 3px #020617,
+    0 12px 30px rgba(0,0,0,.6),
+    0 0 25px rgba(56,189,248,.25);
+}
+
+.thumb{
+  width:64px;
+  height:64px;
+  object-fit:contain;
+  border-radius:16px;
+  background:white;
+  padding:6px;
+}
+
+/* ===== TEXT ===== */
+.card h3{
+  margin:8px 0 4px;
+  font-size:1rem;
+  color:white;
+}
+
+.card span{
+  font-size:.8rem;
+  color:var(--muted);
+  word-break:break-all;
+}
+
+/* ===== FOOTER ===== */
+footer{
+  text-align:center;
+  padding:25px 15px;
+  border-top:1px solid #020617;
+  color:var(--muted);
+  font-size:.9rem;
+}
+
+/* ===== RESPONSIVE ===== */
+@media(max-width:600px){
+  .hero h1{font-size:2.1rem}
+  .section-title{font-size:1.3rem}
+}
+
+/* ===== PLACEHOLDER COLORS ===== */
+.ph-blue{background:linear-gradient(135deg,#38bdf8,#0ea5e9)}
+.ph-purple{background:linear-gradient(135deg,#a855f7,#7c3aed)}
+.ph-pink{background:linear-gradient(135deg,#ec4899,#db2777)}
+.ph-green{background:linear-gradient(135deg,#22c55e,#16a34a)}
+.ph-orange{background:linear-gradient(135deg,#f97316,#ea580c)}
+.ph-red{background:linear-gradient(135deg,#ef4444,#dc2626)}
+.ph-yellow{background:linear-gradient(135deg,#eab308,#ca8a04)}
+.ph-cyan{background:linear-gradient(135deg,#06b6d4,#0891b2)}
+.ph-indigo{background:linear-gradient(135deg,#6366f1,#4f46e5)}
+.ph-teal{background:linear-gradient(135deg,#14b8a6,#0d9488)}
+
+</style>
+</head>
+<body>
+
+<!-- ===== HERO ===== -->
+<section class="hero">
+  <div class="hero-content">
+    <h1 id="title">🌌 بوابة الذكاء الاصطناعي الخارقة</h1>
+    <p id="subtitle">أقوى وأشهر مواقع وتطبيقات الذكاء الاصطناعي في العالم — مصنفة باحتراف حسب المجالات</p>
+  </div>
+</section>
+
+<!-- ===== LANGUAGE FLOAT ===== -->
+<div class="lang-float">
+  <button class="lang-btn active" id="btn-ar" onclick="setLang('ar')">AR</button>
+  <button class="lang-btn" id="btn-fr" onclick="setLang('fr')">FR</button>
+  <button class="lang-btn" id="btn-en" onclick="setLang('en')">EN</button>
+</div>
+
+<main id="content"></main>
+
+<footer>
+  © 2026 – بوابة الذكاء الاصطناعي الخارقة
+</footer>
+
+<script>
+/* ===================== DATA ===================== */
+const placeholderClasses = [
+  "ph-blue","ph-purple","ph-pink","ph-green","ph-orange",
+  "ph-red","ph-yellow","ph-cyan","ph-indigo","ph-teal"
+];
+
+const data = {
+  ar:{
+    title:"🌌 بوابة الذكاء الاصطناعي الخارقة",
+    subtitle:"أقوى وأشهر مواقع وتطبيقات الذكاء الاصطناعي في العالم — مصنفة باحتراف حسب المجالات",
+    sections:[
+      {
+        name:"🤖 المحادثة والبحث الذكي",
+        items:[
+          {name:"ChatGPT",url:"https://chat.openai.com",img:"https://upload.wikimedia.org/wikipedia/commons/0/04/ChatGPT_logo.svg"},
+          {name:"Claude",url:"https://claude.ai",img:"https://avatars.githubusercontent.com/u/108473999?s=200&v=4"},
+          {name:"Gemini",url:"https://gemini.google.com",img:"https://upload.wikimedia.org/wikipedia/commons/3/3a/Google_Gemini_logo.svg"},
+          {name:"Perplexity",url:"https://www.perplexity.ai",img:"https://www.perplexity.ai/favicon.ico"},
+          {name:"Copilot",url:"https://copilot.microsoft.com",img:"https://upload.wikimedia.org/wikipedia/commons/4/44/Microsoft_Copilot_logo.svg"},
+          {name:"DeepSeek",url:"https://chat.deepseek.com",img:"https://deepseek.com/favicon.ico"},
+          {name:"Qwen",url:"https://qwen.ai",img:"https://qwen.ai/favicon.ico"},
+          {name:"ERNIE Bot",url:"https://yiyan.baidu.com",img:"https://yiyan.baidu.com/favicon.ico"},
+          {name:"You.com",url:"https://you.com",img:"https://you.com/favicon.ico"},
+          {name:"Poe",url:"https://poe.com",img:"https://poe.com/favicon.ico"}
+        ]
+      },
+
+      {
+        name:"✍️ الكتابة وصناعة المحتوى",
+        items:[
+          {name:"Jasper",url:"https://www.jasper.ai",img:"https://www.jasper.ai/favicon.ico"},
+          {name:"Writesonic",url:"https://writesonic.com",img:"https://writesonic.com/favicon.ico"},
+          {name:"Copy.ai",url:"https://www.copy.ai",img:"https://www.copy.ai/favicon.ico"},
+          {name:"Grammarly",url:"https://www.grammarly.com",img:"https://www.grammarly.com/favicon.ico"},
+          {name:"Notion AI",url:"https://www.notion.so/product/ai",img:"https://www.notion.so/front-static/favicon.ico"},
+          {name:"Rytr",url:"https://rytr.me",img:"https://rytr.me/favicon.ico"},
+          {name:"Sudowrite",url:"https://www.sudowrite.com",img:"https://www.sudowrite.com/favicon.ico"},
+          {name:"Wordtune",url:"https://www.wordtune.com",img:"https://www.wordtune.com/favicon.ico"},
+          {name:"QuillBot",url:"https://quillbot.com",img:"https://quillbot.com/favicon.ico"},
+          {name:"Anyword",url:"https://anyword.com",img:"https://anyword.com/favicon.ico"}
+        ]
+      },
+
+      {
+        name:"🖼️ الصور والتصميم",
+        items:[
+          {name:"Midjourney",url:"https://www.midjourney.com",img:"https://www.midjourney.com/favicon.ico"},
+          {name:"DALL·E",url:"https://openai.com/dall-e",img:"https://openai.com/favicon.ico"},
+          {name:"Leonardo AI",url:"https://leonardo.ai",img:"https://leonardo.ai/favicon.ico"},
+          {name:"Adobe Firefly",url:"https://firefly.adobe.com",img:"https://www.adobe.com/favicon.ico"},
+          {name:"Stable Diffusion",url:"https://stability.ai",img:"https://stability.ai/favicon.ico"},
+          {name:"Ideogram",url:"https://ideogram.ai",img:"https://ideogram.ai/favicon.ico"},
+          {name:"Playground AI",url:"https://playgroundai.com",img:"https://playgroundai.com/favicon.ico"},
+          {name:"Canva AI",url:"https://www.canva.com",img:"https://www.canva.com/favicon.ico"},
+          {name:"Bing Image Creator",url:"https://www.bing.com/images/create",img:"https://www.bing.com/favicon.ico"},
+          {name:"PixAI",url:"https://pixai.art",img:"https://pixai.art/favicon.ico"}
+        ]
+      },
+
+      {
+        name:"🎥 الفيديو وصناعة المحتوى المرئي",
+        items:[
+          {name:"Runway",url:"https://runwayml.com",img:"https://runwayml.com/favicon.ico"},
+          {name:"Pika",url:"https://pika.art",img:"https://pika.art/favicon.ico"},
+          {name:"Synthesia",url:"https://www.synthesia.io",img:"https://www.synthesia.io/favicon.ico"},
+          {name:"HeyGen",url:"https://www.heygen.com",img:"https://www.heygen.com/favicon.ico"},
+          {name:"InVideo",url:"https://invideo.io",img:"https://invideo.io/favicon.ico"},
+          {name:"Luma AI",url:"https://lumalabs.ai",img:"https://lumalabs.ai/favicon.ico"},
+          {name:"Kaiber",url:"https://kaiber.ai",img:"https://kaiber.ai/favicon.ico"},
+          {name:"Kapwing",url:"https://www.kapwing.com",img:"https://www.kapwing.com/favicon.ico"},
+          {name:"Veo",url:"https://deepmind.google/technologies/veo/",img:"https://deepmind.google/favicon.ico"},
+          {name:"PixVerse",url:"https://pixverse.ai",img:"https://pixverse.ai/favicon.ico"}
+        ]
+      },
+
+      {
+        name:"🎧 الصوت والموسيقى",
+        items:[
+          {name:"ElevenLabs",url:"https://elevenlabs.io",img:"https://elevenlabs.io/favicon.ico"},
+          {name:"Murf",url:"https://murf.ai",img:"https://murf.ai/favicon.ico"},
+          {name:"Speechify",url:"https://speechify.com",img:"https://speechify.com/favicon.ico"},
+          {name:"PlayHT",url:"https://play.ht",img:"https://play.ht/favicon.ico"},
+          {name:"Suno",url:"https://suno.ai",img:"https://suno.ai/favicon.ico"},
+          {name:"Udio",url:"https://www.udio.com",img:"https://www.udio.com/favicon.ico"},
+          {name:"Voicemod",url:"https://www.voicemod.net",img:"https://www.voicemod.net/favicon.ico"},
+          {name:"Descript",url:"https://www.descript.com",img:"https://www.descript.com/favicon.ico"},
+          {name:"Resemble AI",url:"https://www.resemble.ai",img:"https://www.resemble.ai/favicon.ico"},
+          {name:"Tencent Voice AI",url:"https://cloud.tencent.com/product/tts",img:"https://cloud.tencent.com/favicon.ico"}
+        ]
+      },
+
+      {
+        name:"💻 البرمجة وتطوير البرمجيات",
+        items:[
+          {name:"GitHub Copilot",url:"https://github.com/features/copilot",img:"https://github.com/favicon.ico"},
+          {name:"Cursor",url:"https://cursor.sh",img:"https://cursor.sh/favicon.ico"},
+          {name:"Replit AI",url:"https://replit.com",img:"https://replit.com/favicon.ico"},
+          {name:"Codeium",url:"https://codeium.com",img:"https://codeium.com/favicon.ico"},
+          {name:"Amazon CodeWhisperer",url:"https://aws.amazon.com/codewhisperer/",img:"https://aws.amazon.com/favicon.ico"},
+          {name:"Tabnine",url:"https://www.tabnine.com",img:"https://www.tabnine.com/favicon.ico"},
+          {name:"DeepSeek Coder",url:"https://deepseek.com",img:"https://deepseek.com/favicon.ico"},
+          {name:"Qwen Coder",url:"https://qwen.ai",img:"https://qwen.ai/favicon.ico"},
+          {name:"Sourcegraph Cody",url:"https://sourcegraph.com/cody",img:"https://sourcegraph.com/favicon.ico"},
+          {name:"OpenAI Codex",url:"https://openai.com/research/codex",img:"https://openai.com/favicon.ico"}
+        ]
+      },
+
+      {
+        name:"📚 التعليم والتعلّم",
+        items:[
+          {name:"Khan Academy AI",url:"https://www.khanacademy.org",img:"https://www.khanacademy.org/favicon.ico"},
+          {name:"Duolingo",url:"https://www.duolingo.com",img:"https://www.duolingo.com/favicon.ico"},
+          {name:"Quizlet",url:"https://quizlet.com",img:"https://quizlet.com/favicon.ico"},
+          {name:"Photomath",url:"https://photomath.com",img:"https://photomath.com/favicon.ico"},
+          {name:"Brainly",url:"https://brainly.com",img:"https://brainly.com/favicon.ico"},
+          {name:"Coursera Coach",url:"https://www.coursera.org",img:"https://www.coursera.org/favicon.ico"},
+          {name:"ELSA Speak",url:"https://elsaspeak.com",img:"https://elsaspeak.com/favicon.ico"},
+          {name:"Socratic",url:"https://socratic.org",img:"https://socratic.org/favicon.ico"},
+          {name:"Scribe AI",url:"https://scribehow.com",img:"https://scribehow.com/favicon.ico"},
+          {name:"Zuoyebang",url:"https://www.zybang.com",img:"https://www.zybang.com/favicon.ico"}
+        ]
+      },
+
+      {
+        name:"🛡️ الأمن السيبراني",
+        items:[
+          {name:"Darktrace",url:"https://www.darktrace.com",img:"https://www.darktrace.com/favicon.ico"},
+          {name:"CrowdStrike",url:"https://www.crowdstrike.com",img:"https://www.crowdstrike.com/favicon.ico"},
+          {name:"Palo Alto Cortex",url:"https://www.paloaltonetworks.com/cortex",img:"https://www.paloaltonetworks.com/favicon.ico"},
+          {name:"SentinelOne",url:"https://www.sentinelone.com",img:"https://www.sentinelone.com/favicon.ico"},
+          {name:"Vectra AI",url:"https://www.vectra.ai",img:"https://www.vectra.ai/favicon.ico"},
+          {name:"Deep Instinct",url:"https://www.deepinstinct.com",img:"https://www.deepinstinct.com/favicon.ico"},
+          {name:"Cylance",url:"https://www.blackberry.com/us/en/products/cylance",img:"https://www.blackberry.com/favicon.ico"},
+          {name:"Secureworks",url:"https://www.secureworks.com",img:"https://www.secureworks.com/favicon.ico"},
+          {name:"Qihoo 360",url:"https://www.360.cn",img:"https://www.360.cn/favicon.ico"},
+          {name:"Huawei Cyber AI",url:"https://www.huawei.com",img:"https://www.huawei.com/favicon.ico"}
+        ]
+      },
+
+      {
+        name:"📊 تحليل البيانات والأعمال",
+        items:[
+          {name:"Power BI AI",url:"https://powerbi.microsoft.com",img:"https://powerbi.microsoft.com/favicon.ico"},
+          {name:"Tableau GPT",url:"https://www.tableau.com",img:"https://www.tableau.com/favicon.ico"},
+          {name:"DataRobot",url:"https://www.datarobot.com",img:"https://www.datarobot.com/favicon.ico"},
+          {name:"Akkio",url:"https://www.akkio.com",img:"https://www.akkio.com/favicon.ico"},
+          {name:"RapidMiner",url:"https://rapidminer.com",img:"https://rapidminer.com/favicon.ico"},
+          {name:"H2O.ai",url:"https://www.h2o.ai",img:"https://www.h2o.ai/favicon.ico"},
+          {name:"MonkeyLearn",url:"https://monkeylearn.com",img:"https://monkeylearn.com/favicon.ico"},
+          {name:"Obviously AI",url:"https://www.obviously.ai",img:"https://www.obviously.ai/favicon.ico"},
+          {name:"Baidu AI Analytics",url:"https://ai.baidu.com",img:"https://ai.baidu.com/favicon.ico"},
+          {name:"SAP Joule",url:"https://www.sap.com",img:"https://www.sap.com/favicon.ico"}
+        ]
+      },
+
+      {
+        name:"⚙️ الأتمتة والوكلاء الذكيون",
+        items:[
+          {name:"AutoGPT",url:"https://github.com/Significant-Gravitas/AutoGPT",img:"https://github.com/favicon.ico"},
+          {name:"AgentGPT",url:"https://agentgpt.reworkd.ai",img:"https://agentgpt.reworkd.ai/favicon.ico"},
+          {name:"Zapier AI",url:"https://zapier.com/ai",img:"https://zapier.com/favicon.ico"},
+          {name:"Make AI",url:"https://www.make.com",img:"https://www.make.com/favicon.ico"},
+          {name:"UiPath AI",url:"https://www.uipath.com",img:"https://www.uipath.com/favicon.ico"},
+          {name:"LangChain",url:"https://www.langchain.com",img:"https://www.langchain.com/favicon.ico"},
+          {name:"SuperAGI",url:"https://superagi.com",img:"https://superagi.com/favicon.ico"},
+          {name:"Adept AI",url:"https://www.adept.ai",img:"https://www.adept.ai/favicon.ico"},
+          {name:"OpenAI Assistants",url:"https://platform.openai.com",img:"https://platform.openai.com/favicon.ico"},
+          {name:"Alibaba AI Agents",url:"https://www.alibabacloud.com",img:"https://www.alibabacloud.com/favicon.ico"}
+        ]
+      },
+
+      {
+        name:"📱 التطبيقات الاجتماعية الشهيرة",
+        items:[
+          {name:"Facebook",url:"https://www.facebook.com",img:"https://upload.wikimedia.org/wikipedia/commons/5/51/Facebook_f_logo_%282019%29.svg"},
+          {name:"Messenger",url:"https://www.messenger.com",img:"https://upload.wikimedia.org/wikipedia/commons/b/be/Facebook_Messenger_logo_2020.svg"},
+          {name:"WhatsApp",url:"https://www.whatsapp.com",img:"https://upload.wikimedia.org/wikipedia/commons/6/6b/WhatsApp.svg"},
+          {name:"Instagram",url:"https://www.instagram.com",img:"https://upload.wikimedia.org/wikipedia/commons/a/a5/Instagram_icon.png"},
+          {name:"Snapchat",url:"https://www.snapchat.com",img:"https://upload.wikimedia.org/wikipedia/en/a/ad/Snapchat_logo.svg"},
+          {name:"YouTube",url:"https://www.youtube.com",img:"https://upload.wikimedia.org/wikipedia/commons/b/b8/YouTube_Logo_2017.svg"},
+          {name:"TikTok",url:"https://www.tiktok.com",img:"https://upload.wikimedia.org/wikipedia/en/a/a9/TikTok_logo.svg"},
+          {name:"Telegram",url:"https://telegram.org",img:"https://upload.wikimedia.org/wikipedia/commons/8/82/Telegram_logo.svg"},
+          {name:"X (Twitter)",url:"https://x.com",img:"https://upload.wikimedia.org/wikipedia/commons/5/57/X_logo_2023.svg"},
+          {name:"LinkedIn",url:"https://www.linkedin.com",img:"https://upload.wikimedia.org/wikipedia/commons/c/ca/LinkedIn_logo_initials.png"}
+        ]
+      }
+    ]
+  },
+
+  fr:{
+    title:"🌌 Portail IA Ultime",
+    subtitle:"Les sites et applications d’intelligence artificielle les plus puissants, classés par domaine",
+    sections:[]
+  },
+
+  en:{
+    title:"🌌 Ultimate AI Portal",
+    subtitle:"The most powerful AI websites and applications — categorized professionally",
+    sections:[]
+  }
+};
+
+/* ===== COPY STRUCTURE FOR FR & EN ===== */
+data.fr.sections = JSON.parse(JSON.stringify(data.ar.sections));
+data.en.sections = JSON.parse(JSON.stringify(data.ar.sections));
+
+/* ===== TRANSLATE SECTION TITLES ===== */
+const translations = {
+  fr:{
+    "🤖 المحادثة والبحث الذكي":"🤖 Chat & Recherche IA",
+    "✍️ الكتابة وصناعة المحتوى":"✍️ Rédaction & Contenu",
+    "🖼️ الصور والتصميم":"🖼️ Images & Design",
+    "🎥 الفيديو وصناعة المحتوى المرئي":"🎥 Vidéo & Création",
+    "🎧 الصوت والموسيقى":"🎧 Audio & Musique",
+    "💻 البرمجة وتطوير البرمجيات":"💻 Programmation & Dev",
+    "📚 التعليم والتعلّم":"📚 Éducation",
+    "🛡️ الأمن السيبراني":"🛡️ Cybersécurité",
+    "📊 تحليل البيانات والأعمال":"📊 Data & Business",
+    "⚙️ الأتمتة والوكلاء الذكيون":"⚙️ Automatisation & Agents",
+    "📱 التطبيقات الاجتماعية الشهيرة":"📱 Applications Sociales"
+  },
+  en:{
+    "🤖 المحادثة والبحث الذكي":"🤖 AI Chat & Search",
+    "✍️ الكتابة وصناعة المحتوى":"✍️ Writing & Content",
+    "🖼️ الصور والتصميم":"🖼️ Images & Design",
+    "🎥 الفيديو وصناعة المحتوى المرئي":"🎥 Video Creation",
+    "🎧 الصوت والموسيقى":"🎧 Audio & Music",
+    "💻 البرمجة وتطوير البرمجيات":"💻 Programming & Dev",
+    "📚 التعليم والتعلّم":"📚 Education",
+    "🛡️ الأمن السيبراني":"🛡️ Cybersecurity",
+    "📊 تحليل البيانات والأعمال":"📊 Data & Business",
+    "⚙️ الأتمتة والوكلاء الذكيون":"⚙️ Automation & Agents",
+    "📱 التطبيقات الاجتماعية الشهيرة":"📱 Social Applications"
+  }
+};
+
+function translateTitle(text,lang){
+  return translations[lang][text] || text;
+}
+
+/* ===== RENDER ===== */
+function render(lang){
+  const c=document.getElementById("content");
+  c.innerHTML="";
+  document.getElementById("title").textContent=data[lang].title;
+  document.getElementById("subtitle").textContent=data[lang].subtitle;
+
+  data[lang].sections.forEach(section=>{
+    const sec=document.createElement("div");
+    sec.className="section";
+
+    const h=document.createElement("div");
+    h.className="section-title";
+    h.textContent=(lang==="ar")?section.name:translateTitle(section.name,lang);
+    sec.appendChild(h);
+
+    const grid=document.createElement("div");
+    grid.className="grid";
+
+    section.items.forEach((item,index)=>{
+      const card=document.createElement("div");
+      card.className="card";
+      card.onclick=()=>window.open(item.url,"_blank");
+
+      const wrap=document.createElement("div");
+      wrap.className="thumb-wrap "+placeholderClasses[index%placeholderClasses.length];
+
+      const img=document.createElement("img");
+      img.className="thumb";
+      img.src=item.img;
+      img.onerror=()=>{
+        img.src="https://cdn-icons-png.flaticon.com/512/4712/4712109.png";
+        img.style.background="transparent";
+      };
+
+      wrap.appendChild(img);
+
+      const name=document.createElement("h3");
+      name.textContent=item.name;
+
+      const span=document.createElement("span");
+      span.textContent=item.url.replace("https://","");
+
+      card.appendChild(wrap);
+      card.appendChild(name);
+      card.appendChild(span);
+      grid.appendChild(card);
+    });
+
+    sec.appendChild(grid);
+    c.appendChild(sec);
+  });
+}
+
+/* ===== LANGUAGE SWITCH ===== */
+function setLang(lang){
+  document.querySelectorAll(".lang-btn").forEach(b=>b.classList.remove("active"));
+  document.getElementById("btn-"+lang).classList.add("active");
+  document.documentElement.lang=lang;
+  document.documentElement.dir=(lang==="ar")?"rtl":"ltr";
+  render(lang);
+}
+
+render("ar");
+</script>
+
+</body>
+</html>
